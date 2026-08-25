@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🍸 Bartender Rush</title>
+<link rel="stylesheet" href="bartender-rush.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="title-wrap">
+      <h1 class="game-title">🍸 Bartender Rush</h1>
+      <span class="subtitle">Serve fast, serve well</span>
+    </div>
+    <div class="stats">
+      <div class="stat-box">
+        <div class="stat-label">SCORE</div>
+        <div class="stat-value" id="scoreDisplay">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">TIME</div>
+        <div class="stat-value" id="timeDisplay">60</div>
+      </div>
+      <button id="startBtn">▶ Start</button>
+    </div>
+  </div>
+  <div class="global-timer-track"><div class="global-timer-fill" id="globalTimerFill"></div></div>
+
+  <!-- BAR COUNTER -->
+  <div class="bar-section">
+    <span class="section-label">The Bar</span>
+    <div class="bar-counter" id="barCounter"></div>
+
+    <div class="overlay" id="startOverlay">
+      <div class="overlay-content">
+        <h2>🍹 Bartender Shift</h2>
+        <p>
+          Customers request drinks shown in their speech bubble. Combine the correct ingredients
+          in your glass and press <b>Serve</b> before they run out of patience. Careful, they arrive faster and faster!
+        </p>
+        <label class="mode-picker" for="gameMode">Game mode
+          <select id="gameMode">
+            <option value="5">Rush: 5 customers at once</option>
+            <option value="actions">Challenge: mix with gestures</option>
+          </select>
+        </label>
+        <button id="startBtnOverlay">▶ Start Shift</button>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="gameOverOverlay">
+      <div class="overlay-content">
+        <h2>🔔 Shift Over!</h2>
+        <div class="overlay-score" id="finalScore">0 pts</div>
+        <p id="gameOverMsg">Good work behind the bar.</p>
+        <button id="restartBtn">🔄 Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WORKSTATION -->
+  <div class="workstation">
+    <div class="glass-area">
+      <div class="glass" id="glassDisplay">
+        <span class="glass-empty-hint">empty</span>
+      </div>
+      <div class="controls-row" style="flex-direction:row;">
+        <button class="btn-discard" id="discardBtn" disabled>🧹 Clear</button>
+      </div>
+    </div>
+
+    <div class="ingredients-row" id="ingredientsRow"></div>
+
+    <div class="gesture-help hidden" id="gestureHelp">
+      <span>Use the glass to perform the next test:</span>
+      <b id="gesturePrompt">Choose an action</b>
+    </div>
+
+    <div class="controls-row">
+      <button class="btn-serve" id="serveBtn" disabled>🍹 Serve</button>
+    </div>
+  </div>
+
+  <footer>Keys: 1-5 add ingredient · Enter serve · Backspace clear</footer>
+</div>
+
+<div id="toastContainer"></div>
+
+<script src="bartender-rush.js"></script>
+</body>
+</html>
