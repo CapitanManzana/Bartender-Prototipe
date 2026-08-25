@@ -368,10 +368,6 @@
 
   function serveDrink(){
     if(!running) return;
-    if(currentGlass.length === 0){
-      showToast("The glass is empty", "bad");
-      return;
-    }
 
     let target = slots.find(c => c && c.id === selectedCustomerId);
     if(!target){
@@ -395,6 +391,11 @@
       currentGlass = [];
       renderGlass();
       updateScoreUI();
+      return;
+    }
+
+    if(currentGlass.length === 0){
+      showToast("The glass is empty", "bad");
       return;
     }
 
