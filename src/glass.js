@@ -6,24 +6,24 @@ export default class Glass extends Phaser.GameObjects.Container {
         this.startX = x;
         this.startY = y;
 
-        // Visual del vaso (un rectángulo semi-transparente)
-        this.vasoVisual = scene.add.rectangle(0, 0, 60, 100, 0x88ccff, 0.5);
-        this.vasoVisual.setStrokeStyle(4, 0xffffff);
+        // Visual del vaso (centrado dentro del contenedor)
+        this.vasoVisual = scene.add.rectangle(0, 0, 150, 200, 0x88ccff, 0.5);
+        this.vasoVisual.setStrokeStyle(5, 0xffffff);
         this.add(this.vasoVisual);
 
         // Texto para mostrar qué gestos llevamos hechos
-        this.textoGestos = scene.add.text(0, 65, '', { fontSize: '14px', color: '#ffffff' }).setOrigin(0.5);
+        this.textoGestos = scene.add.text(0, 120, '', { fontSize: '18px', color: '#ffffff' }).setOrigin(0.5);
         this.add(this.textoGestos);
 
-        this.textoFeedback = scene.add.text(0, -85, '', {
-            fontSize: '22px',
+        this.textoFeedback = scene.add.text(0, -170, '', {
+            fontSize: '42px',
             fontStyle: 'bold',
             color: '#ffffff',
             align: 'center'
         }).setOrigin(0.5);
         this.add(this.textoFeedback);
 
-        this.setSize(60, 100);
+        this.setSize(150, 200);
         this.setInteractive({ draggable: true, useHandCursor: true });
         this.setDepth(10);
 

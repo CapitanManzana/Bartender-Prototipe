@@ -35,14 +35,14 @@ export default class Customer extends Phaser.GameObjects.Container {
         this.pedido = receta.gestos;
 
         // Visual del cliente (un rectángulo de color)
-        this.cuerpo = scene.add.rectangle(0, 0, 150, 200, receta.color);
+        this.cuerpo = scene.add.rectangle(0, -100, 220, 280, receta.color);
         this.add(this.cuerpo);
 
         // Bocadillo de texto (Pedido o Diálogo)
-        this.bocadillo = scene.add.rectangle(120, -100, 200, 80, 0xffffff).setStrokeStyle(3, 0x000000);
-        this.textoBocadillo = scene.add.text(120, -100, '', { 
-            fontFamily: 'Arial', fontSize: '16px', color: '#000000', align: 'center', wordWrap: { width: 180 } 
-        }).setOrigin(0.5);
+        this.bocadillo = scene.add.rectangle(220, -270, 520, 220, 0xffffff).setStrokeStyle(6, 0x000000);
+        this.textoBocadillo = scene.add.text(220, -270, '', { 
+            fontFamily: 'Arial', fontSize: '38px', color: '#000000', align: 'center', wordWrap: { width: 440 } 
+        }).setOrigin(0.5).setScale(1.2);
         
         this.add(this.bocadillo);
         this.add(this.textoBocadillo);
@@ -86,7 +86,7 @@ export default class Customer extends Phaser.GameObjects.Container {
 
     iniciarConversacionProfunda(callbackFin) {
         const conversacion = conversacionesProfundas[Math.floor(Math.random() * conversacionesProfundas.length)];
-        this.bocadillo.setSize(200, 125);
+        this.bocadillo.setSize(560, 260);
 
         let indice = 0;
         const mostrarSiguiente = () => {

@@ -17,7 +17,7 @@ export default class Level extends Phaser.Scene {
         const { centerX, centerY } = this.cameras.main;
 
         // Instanciamos el Vaso
-        this.vaso = new Glass(this, centerX, 700);
+        this.vaso = new Glass(this, centerX, 820);
 
         // Empezamos la cola de clientes
         this.spawnCliente();
